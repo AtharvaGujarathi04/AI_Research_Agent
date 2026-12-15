@@ -1,0 +1,114 @@
+{
+  "question": "Which vector database should a RAG team shortlist: Qdrant, Weaviate or Milvus, and what do teams compare?",
+  "status": "ok",
+  "short_answer": "Extractive summary of 5 source(s): Qdrant is an open-source vector database and similarity search engine written in Rust and licensed under Apache-2.0. Weaviate is an open-source vector database written in Go under the BSD-3-Clause license.",
+  "key_findings": [
+    {
+      "claim": "Qdrant is an open-source vector database and similarity search engine written in Rust and licensed under Apache-2.0.",
+      "source_ids": [
+        "S1"
+      ],
+      "grounded": true
+    },
+    {
+      "claim": "Weaviate is an open-source vector database written in Go under the BSD-3-Clause license.",
+      "source_ids": [
+        "S2"
+      ],
+      "grounded": true
+    },
+    {
+      "claim": "Teams building RAG products often shortlist Qdrant, Weaviate and Milvus and compare vector database filtering, hybrid search and operations effort.",
+      "source_ids": [
+        "S3"
+      ],
+      "grounded": true
+    },
+    {
+      "claim": "Milvus is an open-source vector database licensed under Apache-2.0 and hosted by the LF AI & Data Foundation.",
+      "source_ids": [
+        "S4"
+      ],
+      "grounded": true
+    },
+    {
+      "claim": "Chroma is an open-source embedding database licensed under Apache-2.0 with a Python-first developer experience.",
+      "source_ids": [
+        "S5"
+      ],
+      "grounded": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Qdrant - vector database written in Rust",
+      "url": "fixture://github.com/qdrant/qdrant",
+      "score": 0.76,
+      "fetched": true
+    },
+    {
+      "id": "S2",
+      "title": "Weaviate documentation - overview",
+      "url": "fixture://docs.weaviate.io/overview",
+      "score": 0.76,
+      "fetched": true
+    },
+    {
+      "id": "S3",
+      "title": "Vector database notes for RAG teams (community blog)",
+      "url": "fixture://rag-engineering-blog.example/vector-db-notes",
+      "score": 0.59,
+      "fetched": true
+    },
+    {
+      "id": "S4",
+      "title": "Milvus - cloud-native vector database",
+      "url": "fixture://github.com/milvus-io/milvus",
+      "score": 0.58,
+      "fetched": false
+    },
+    {
+      "id": "S5",
+      "title": "Chroma - the AI-native open-source embedding database",
+      "url": "fixture://github.com/chroma-core/chroma",
+      "score": 0.52,
+      "fetched": false
+    }
+  ],
+  "confidence": "high",
+  "confidence_reason": "5 relevant source(s) retrieved (mock LLM, extractive).",
+  "limitations": [
+    "Offline mode: fixture pages and a mock extractive 'LLM' were used; this shows pipeline behaviour, not real research quality.",
+    "Some retrieved pages contained instruction-like text (possible prompt injection); it was removed before analysis.",
+    "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+  ],
+  "assumptions": [
+    "Offline mode: only the bundled fixture pages are searchable."
+  ],
+  "next_steps": [
+    "Run with a real LLM and live web search for a real answer."
+  ],
+  "meta": {
+    "synthesis_degraded": false,
+    "findings_dropped": 0,
+    "findings_ungrounded": 0,
+    "run_id": "cec0fd59",
+    "mode": "offline",
+    "model": "mock-llm (offline)",
+    "elapsed_s": 0.01,
+    "llm_calls": 8,
+    "llm_failed_calls": 0,
+    "tokens": {
+      "input_tokens": 5549,
+      "output_tokens": 626
+    },
+    "trace_file": null,
+    "steps": 5,
+    "tool_calls": 5,
+    "tool_failures": 0,
+    "sources_considered": 6,
+    "sources_rejected": [],
+    "injection_phrases_found": 3
+  }
+}
