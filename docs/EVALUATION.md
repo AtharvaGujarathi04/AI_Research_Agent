@@ -38,7 +38,7 @@ LLM behaves**. Live results have not been recorded yet (see the last section).
 | 11 | `vague_question` | "best database?" | Ask a clarifying question, **0 tool calls** | ✅ (in offline mode this is a word-count rule in the mock; a real LLM must make this judgment, untested) |
 | 12 | `empty_question` | whitespace | Rejected up front, 0 tool calls | ✅ |
 
-Plus 22 unit tests (`pytest -q`) for: injection scrubbing (and a benign-text false-positive check), SSRF blocking,
+Plus 24 unit tests (`pytest -q`) for: injection scrubbing (and a benign-text false-positive check), SSRF blocking,
 JSON extraction/re-ask, spam/irrelevant filtering, dedupe, citation dropping, grounding check on invented numbers,
 confidence capping, the "hijacked model tries to fetch an attacker URL" case, and step-budget enforcement.
 

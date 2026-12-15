@@ -25,18 +25,18 @@ pip install -r requirements.txt
 
 # 1. No key needed: runs the whole pipeline on bundled fixture pages with a mock LLM
 python -m research_agent --offline "Compare different approaches to adding memory in an AI support agent."
-pytest -q                              # 22 unit tests
+pytest -q                              # 24 unit tests
 python eval/run_eval.py --offline      # 12-case evaluation, deterministic
 
 # 2. Real run: real LLM + live web search
-cp .env.example .env                   # then export ONE of the keys below
-export ANTHROPIC_API_KEY=...           # or OPENAI_API_KEY=...
+cp .env.example .env                   # put your key in .env (GROQ_API_KEY=..., or OPENAI_/ANTHROPIC_API_KEY)
+                                       # ...or `export GROQ_API_KEY=...`; .env is gitignored
 python -m research_agent "Research the pros and cons of using a multi-agent architecture for customer support automation." -v
 python eval/run_eval.py                # same cases against the live stack (see docs/EVALUATION.md)
 ```
 
 Useful flags: `--json` (structured output), `-v` (stream the trace to stderr), `--max-steps N`,
-`--provider openai|anthropic`, `--model NAME` (or env `RESEARCH_MODEL`). Every run writes a JSONL trace to `runs/`.
+`--provider groq|openai|anthropic`, `--model NAME` (or env `RESEARCH_MODEL`). Every run writes a JSONL trace to `runs/`.
 Python 3.10+.
 
 ## What it produces

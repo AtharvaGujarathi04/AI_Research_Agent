@@ -92,6 +92,8 @@ def check(case: dict, ans: FinalAnswer, agent: ResearchAgent) -> list[str]:
 
 
 def main() -> int:
+    from research_agent.cli import load_dotenv
+    load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--provider", default="auto")

@@ -159,3 +159,27 @@ def test_loop_respects_step_budget():
 def test_empty_and_overlong_questions_rejected():
     assert make_agent().run("   ").status == "error"
     assert make_agent().run("x " * 400).status == "error"
+
+
+# ---- provider selection
+def test_provider_selection(monkeypatch):
+    from research_agent import llm as L
+    for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GROQ_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    with pytest.raises(L.LLMError):
+        L.make_llm("auto")
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test")
+    pytest.importorskip("openai")
+    m = L.make_llm("auto")
+    assert m.name.startswith("groq:") and str(m._client.base_url).startswith("https://api.groq.com/openai/v1")
+
+
+def test_dotenv_loader(tmp_path, monkeypatch):
+    from research_agent.cli import load_dotenv
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    f = tmp_path / ".env"
+    f.write_text('# c\nGROQ_API_KEY="abc123"\nEMPTY=\n')
+    load_dotenv(str(f))
+    import os
+    assert os.environ["GROQ_API_KEY"] == "abc123" and "EMPTY" not in os.environ
+    monkeypatch.delenv("GROQ_API_KEY")

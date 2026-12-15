@@ -32,13 +32,17 @@ class LLM(Protocol):
 
 
 class OpenAILLM:
-    def __init__(self, model: str | None = None):
+    """OpenAI, or any OpenAI-compatible endpoint (Groq below) via base_url/api_key."""
+
+    provider, default_model = "openai", "gpt-4o-mini"
+
+    def __init__(self, model: str | None = None, base_url: str | None = None, api_key: str | None = None):
         from openai import OpenAI  # lazy import: only needed for this provider
 
-        self.model = model or os.getenv("RESEARCH_MODEL") or "gpt-4o-mini"
-        self.name = f"openai:{self.model}"
+        self.model = model or os.getenv("RESEARCH_MODEL") or self.default_model
+        self.name = f"{self.provider}:{self.model}"
         self.usage = {"input_tokens": 0, "output_tokens": 0}
-        self._client = OpenAI(timeout=45.0, max_retries=2)  # SDK handles 429/5xx backoff
+        self._client = OpenAI(base_url=base_url, api_key=api_key, timeout=45.0, max_retries=2)  # SDK backs off on 429/5xx
 
     def complete(self, system: str, user: str, stage: str) -> str:
         r = self._client.chat.completions.create(
@@ -51,6 +55,15 @@ class OpenAILLM:
             self.usage["input_tokens"] += r.usage.prompt_tokens
             self.usage["output_tokens"] += r.usage.completion_tokens
         return r.choices[0].message.content or ""
+
+
+class GroqLLM(OpenAILLM):
+    """Groq's API is OpenAI-compatible, so this is just a different base_url + key + default model."""
+
+    provider, default_model = "groq", "llama-3.3-70b-versatile"
+
+    def __init__(self, model: str | None = None):
+        super().__init__(model, base_url="https://api.groq.com/openai/v1", api_key=os.getenv("GROQ_API_KEY"))
 
 
 class AnthropicLLM:
@@ -81,14 +94,21 @@ def make_llm(provider: str = "auto", model: str | None = None) -> LLM:
             provider = "anthropic"
         elif os.getenv("OPENAI_API_KEY"):
             provider = "openai"
+        elif os.getenv("GROQ_API_KEY"):
+            provider = "groq"
         else:
             raise LLMError(
-                "No API key found. Set ANTHROPIC_API_KEY or OPENAI_API_KEY, or run with --offline."
+                "No API key found. Set GROQ_API_KEY, OPENAI_API_KEY or ANTHROPIC_API_KEY "
+                "(env var or .env file), or run with --offline."
             )
     if provider == "anthropic":
         return AnthropicLLM(model)
     if provider == "openai":
         return OpenAILLM(model)
+    if provider == "groq":
+        if not os.getenv("GROQ_API_KEY"):
+            raise LLMError("GROQ_API_KEY is not set.")
+        return GroqLLM(model)
     raise LLMError(f"unknown provider '{provider}'")
 
 

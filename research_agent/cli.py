@@ -1,6 +1,8 @@
 """CLI:  python -m research_agent "your question" [--offline] [--json] [-v]"""
 import argparse
+import os
 import sys
+from pathlib import Path
 
 from .agent import ResearchAgent
 from .config import Config
@@ -8,6 +10,19 @@ from .llm import LLMError, make_llm
 from .render import to_markdown
 from .tools import default_tools
 from .trace import Tracer
+
+
+def load_dotenv(path: str = ".env") -> None:
+    """Tiny .env reader (KEY=value lines) so no extra dependency is needed. Real env vars win."""
+    f = Path(path)
+    if not f.is_file():
+        return
+    for line in f.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            if v.strip().strip("\"'"):
+                os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
 
 
 def build_agent(offline: bool, provider: str = "auto", model: str | None = None, cfg: Config | None = None,
@@ -24,12 +39,13 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="research_agent", description="Plan -> search/fetch -> filter -> cited, structured answer")
     p.add_argument("question", help="research question (quote it)")
     p.add_argument("--offline", action="store_true", help="fixture pages + mock LLM; no API key or network needed")
-    p.add_argument("--provider", choices=["auto", "openai", "anthropic"], default="auto")
+    p.add_argument("--provider", choices=["auto", "groq", "openai", "anthropic"], default="auto")
     p.add_argument("--model", help="override model name (or set RESEARCH_MODEL)")
     p.add_argument("--max-steps", type=int, default=Config.max_steps, help="max tool calls (default %(default)s)")
     p.add_argument("--json", action="store_true", help="print the structured JSON instead of Markdown")
     p.add_argument("-v", "--verbose", action="store_true", help="stream the agent's trace to stderr")
     args = p.parse_args(argv)
+    load_dotenv()
 
     try:
         agent = build_agent(args.offline, args.provider, args.model, Config(max_steps=args.max_steps), args.verbose)
