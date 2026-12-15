@@ -35,6 +35,8 @@ GROQ_API_KEY=your-key
 python -m research_agent "Research the pros and cons of a multi-agent architecture for customer support." -v
 ```
 
+To use it in a browser instead, run `python -m research_agent.web` and open http://localhost:8000 (add `--offline` to skip the API key).
+
 Options: `--json` for structured output, `-v` to print the trace as it runs, `--max-steps N`,
 `--provider groq|openai`, and `--model NAME` (or set `RESEARCH_MODEL`). Each run saves a JSONL trace in `runs/`.
 
@@ -56,6 +58,7 @@ If something goes wrong (a tool is down, the model returns broken JSON, nothing 
 | `research_agent/synthesis.py` | The answer prompt and the citation and grounding checks |
 | `research_agent/safety.py` | Prompt-injection cleanup and a guard against fetching internal addresses |
 | `research_agent/llm.py` | OpenAI and Groq clients, plus JSON validation with re-asking |
+| `research_agent/web.py` | A small local web page for asking questions |
 | `research_agent/offline.py` | Built-in pages, fault injection and the fake model for offline mode |
 | `eval/` | 12 evaluation cases and a script to run them |
 | `tests/` | Unit tests |
