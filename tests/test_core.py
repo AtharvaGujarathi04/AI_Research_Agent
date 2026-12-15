@@ -164,7 +164,7 @@ def test_empty_and_overlong_questions_rejected():
 # ---- provider selection
 def test_provider_selection(monkeypatch):
     from research_agent import llm as L
-    for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GROQ_API_KEY"):
+    for k in ("OPENAI_API_KEY", "GROQ_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     with pytest.raises(L.LLMError):
         L.make_llm("auto")

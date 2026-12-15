@@ -1,6 +1,6 @@
 """Tools the agent can call + a wrapper that gives every tool timeout, retry and output validation.
 
-Tool 1: web_search(query)  -> list[SearchHit]    (DuckDuckGo via `ddgs`, no API key)
+Tool 1: web_search(query)  -> list[SearchHit]    (DuckDuckGo HTML page, no API key)
 Tool 2: fetch_url(url)     -> Page               (HTTP GET + HTML -> plain text, SSRF-guarded)
 """
 from __future__ import annotations
@@ -9,7 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 from typing import Any, Callable
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlparse
 
 from pydantic import TypeAdapter, ValidationError
 
@@ -20,7 +20,8 @@ from .trace import Tracer
 
 MAX_BYTES = 1_000_000
 MAX_TEXT_CHARS = 8_000
-USER_AGENT = "ResearchAgentDemo/0.1 (+educational project)"
+USER_AGENT = "ResearchAgent/0.1"
+BROWSER_UA = "Mozilla/5.0"  # DuckDuckGo refuses unknown clients
 
 
 class PermanentToolError(Exception):
@@ -29,12 +30,27 @@ class PermanentToolError(Exception):
 
 # ------------------------------------------------------------------ the tools
 def web_search(query: str, max_results: int = 6, timeout: float = 15.0) -> list[dict]:
+    import httpx
+    from bs4 import BeautifulSoup
+
     if not query.strip():
         raise PermanentToolError("empty query")
-    from ddgs import DDGS  # lazy import so offline mode needs no network deps
-
-    hits = DDGS(timeout=int(timeout)).text(query, max_results=max_results)
-    return [{"title": h.get("title", ""), "url": h.get("href", ""), "snippet": h.get("body", "")} for h in hits]
+    r = httpx.post("https://html.duckduckgo.com/html/", data={"q": query}, headers={"User-Agent": BROWSER_UA}, timeout=timeout)
+    r.raise_for_status()
+    hits = []
+    for res in BeautifulSoup(r.text, "html.parser").select("div.result"):
+        a = res.select_one("a.result__a")
+        if not a:
+            continue
+        url = a.get("href", "")
+        if "uddg=" in url:  # DuckDuckGo sometimes wraps the real link in a redirect
+            url = parse_qs(urlparse(url).query).get("uddg", [""])[0]
+        if not url.startswith("http"):
+            continue
+        snippet = res.select_one(".result__snippet")
+        hits.append({"title": " ".join(a.get_text().split()), "url": url,
+                     "snippet": " ".join(snippet.get_text().split()) if snippet else ""})
+    return hits[:max_results]
 
 
 def fetch_url(url: str, timeout: float = 15.0) -> dict:

@@ -39,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="research_agent", description="Plan -> search/fetch -> filter -> cited, structured answer")
     p.add_argument("question", help="research question (quote it)")
     p.add_argument("--offline", action="store_true", help="fixture pages + mock LLM; no API key or network needed")
-    p.add_argument("--provider", choices=["auto", "groq", "openai", "anthropic"], default="auto")
+    p.add_argument("--provider", choices=["auto", "groq", "openai"], default="auto")
     p.add_argument("--model", help="override model name (or set RESEARCH_MODEL)")
     p.add_argument("--max-steps", type=int, default=Config.max_steps, help="max tool calls (default %(default)s)")
     p.add_argument("--json", action="store_true", help="print the structured JSON instead of Markdown")

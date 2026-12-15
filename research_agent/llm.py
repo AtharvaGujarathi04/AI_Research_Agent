@@ -1,4 +1,4 @@
-"""LLM access: one tiny interface, two real providers, and a JSON-with-validation helper.
+"""LLM access: one small interface, OpenAI-compatible providers (OpenAI and Groq), and a JSON-with-validation helper.
 
 We deliberately do NOT use provider-specific tool-calling. Every LLM call is
 "return JSON matching this shape", validated with Pydantic and re-asked on failure.
@@ -60,49 +60,23 @@ class OpenAILLM:
 class GroqLLM(OpenAILLM):
     """Groq's API is OpenAI-compatible, so this is just a different base_url + key + default model."""
 
-    provider, default_model = "groq", "llama-3.3-70b-versatile"
+    provider, default_model = "groq", "qwen/qwen3.8-27b"
 
     def __init__(self, model: str | None = None):
         super().__init__(model, base_url="https://api.groq.com/openai/v1", api_key=os.getenv("GROQ_API_KEY"))
 
 
-class AnthropicLLM:
-    def __init__(self, model: str | None = None):
-        import anthropic  # lazy import
-
-        self.model = model or os.getenv("RESEARCH_MODEL") or "claude-haiku-5-5"
-        self.name = f"anthropic:{self.model}"
-        self.usage = {"input_tokens": 0, "output_tokens": 0}
-        self._client = anthropic.Anthropic(timeout=45.0, max_retries=2)
-
-    def complete(self, system: str, user: str, stage: str) -> str:
-        r = self._client.messages.create(
-            model=self.model,
-            max_tokens=2000,
-            temperature=0,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-        )
-        self.usage["input_tokens"] += r.usage.input_tokens
-        self.usage["output_tokens"] += r.usage.output_tokens
-        return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
-
-
 def make_llm(provider: str = "auto", model: str | None = None) -> LLM:
     if provider == "auto":
-        if os.getenv("ANTHROPIC_API_KEY"):
-            provider = "anthropic"
-        elif os.getenv("OPENAI_API_KEY"):
+        if os.getenv("OPENAI_API_KEY"):
             provider = "openai"
         elif os.getenv("GROQ_API_KEY"):
             provider = "groq"
         else:
             raise LLMError(
-                "No API key found. Set GROQ_API_KEY, OPENAI_API_KEY or ANTHROPIC_API_KEY "
+                "No API key found. Set GROQ_API_KEY or OPENAI_API_KEY "
                 "(env var or .env file), or run with --offline."
             )
-    if provider == "anthropic":
-        return AnthropicLLM(model)
     if provider == "openai":
         return OpenAILLM(model)
     if provider == "groq":
