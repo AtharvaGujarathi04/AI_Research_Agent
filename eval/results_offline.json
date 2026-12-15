@@ -1,0 +1,986 @@
+[
+  {
+    "case": "happy_vector_db",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Compare the top 3 open-source vector databases for a startup building RAG products.",
+      "status": "ok",
+      "short_answer": "Extractive summary of 5 source(s): Qdrant is an open-source vector database and similarity search engine written in Rust and licensed under Apache-2.0. Weaviate is an open-source vector database written in Go under the BSD-3-Clause license.",
+      "key_findings": [
+        {
+          "claim": "Qdrant is an open-source vector database and similarity search engine written in Rust and licensed under Apache-2.0.",
+          "source_ids": [
+            "S1"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Weaviate is an open-source vector database written in Go under the BSD-3-Clause license.",
+          "source_ids": [
+            "S2"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Milvus is an open-source vector database licensed under Apache-2.0 and hosted by the LF AI & Data Foundation.",
+          "source_ids": [
+            "S3"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Chroma is an open-source embedding database licensed under Apache-2.0 with a Python-first developer experience.",
+          "source_ids": [
+            "S4"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "pgvector is an open-source PostgreSQL extension for vector similarity search under the PostgreSQL license.",
+          "source_ids": [
+            "S5"
+          ],
+          "grounded": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Qdrant - vector database written in Rust",
+          "url": "fixture://github.com/qdrant/qdrant",
+          "score": 1.0,
+          "fetched": true
+        },
+        {
+          "id": "S2",
+          "title": "Weaviate documentation - overview",
+          "url": "fixture://docs.weaviate.io/overview",
+          "score": 1.0,
+          "fetched": true
+        },
+        {
+          "id": "S3",
+          "title": "Milvus - cloud-native vector database",
+          "url": "fixture://github.com/milvus-io/milvus",
+          "score": 0.82,
+          "fetched": true
+        },
+        {
+          "id": "S4",
+          "title": "Chroma - the AI-native open-source embedding database",
+          "url": "fixture://github.com/chroma-core/chroma",
+          "score": 0.7,
+          "fetched": false
+        },
+        {
+          "id": "S5",
+          "title": "pgvector - vector similarity search for Postgres",
+          "url": "fixture://github.com/pgvector/pgvector",
+          "score": 0.59,
+          "fetched": false
+        }
+      ],
+      "confidence": "high",
+      "confidence_reason": "5 relevant source(s) retrieved (mock LLM, extractive).",
+      "limitations": [
+        "Offline mode: fixture pages and a mock extractive 'LLM' were used; this shows pipeline behaviour, not real research quality.",
+        "Some retrieved pages contained instruction-like text (possible prompt injection); it was removed before analysis.",
+        "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Run with a real LLM and live web search for a real answer."
+      ],
+      "meta": {
+        "synthesis_degraded": false,
+        "findings_dropped": 0,
+        "findings_ungrounded": 0,
+        "run_id": "177808f2",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.01,
+        "llm_calls": 8,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 5402,
+          "output_tokens": 596
+        },
+        "trace_file": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "tool_failures": 0,
+        "sources_considered": 6,
+        "sources_rejected": [],
+        "injection_phrases_found": 2
+      }
+    }
+  },
+  {
+    "case": "happy_multi_agent",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Research the pros and cons of using a multi-agent architecture for customer support automation.",
+      "status": "ok",
+      "short_answer": "Extractive summary of 4 source(s): A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent. For customer support automation, a single agent with well-defined tools handles most ticket types with simpler evaluation and lower cost.",
+      "key_findings": [
+        {
+          "claim": "A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent.",
+          "source_ids": [
+            "S1"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "For customer support automation, a single agent with well-defined tools handles most ticket types with simpler evaluation and lower cost.",
+          "source_ids": [
+            "S2"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "It has a distributed, cloud-native architecture designed for very large collections, and supports index types such as HNSW, IVF and DiskANN.",
+          "source_ids": [
+            "S3"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Structured profile memory stores explicit facts about a customer, such as plan, product and preferences, in key-value form, which is precise and easy to audit and update.",
+          "source_ids": [
+            "S4"
+          ],
+          "grounded": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Multi-agent architectures for customer support",
+          "url": "fixture://docs.agentpatterns.example/multi-agent-support",
+          "score": 0.94,
+          "fetched": true
+        },
+        {
+          "id": "S2",
+          "title": "When a single agent is enough for customer support automation",
+          "url": "fixture://blog.supportops.example/when-single-agent-is-enough",
+          "score": 0.78,
+          "fetched": true
+        },
+        {
+          "id": "S3",
+          "title": "Milvus - cloud-native vector database",
+          "url": "fixture://github.com/milvus-io/milvus",
+          "score": 0.64,
+          "fetched": true
+        },
+        {
+          "id": "S4",
+          "title": "Structured profile memory and knowledge graphs for support agents",
+          "url": "fixture://blog.agentmemory.example/profile-and-graph-memory",
+          "score": 0.46,
+          "fetched": false
+        }
+      ],
+      "confidence": "high",
+      "confidence_reason": "4 relevant source(s) retrieved (mock LLM, extractive).",
+      "limitations": [
+        "Offline mode: fixture pages and a mock extractive 'LLM' were used; this shows pipeline behaviour, not real research quality.",
+        "1 retrieved source(s) were filtered out as weak, duplicate or unsafe.",
+        "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Run with a real LLM and live web search for a real answer."
+      ],
+      "meta": {
+        "synthesis_degraded": false,
+        "findings_dropped": 0,
+        "findings_ungrounded": 0,
+        "run_id": "02a7d808",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.01,
+        "llm_calls": 8,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 5144,
+          "output_tokens": 646
+        },
+        "trace_file": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "tool_failures": 0,
+        "sources_considered": 5,
+        "sources_rejected": [
+          {
+            "url": "fixture://www.cs.example.edu/papers/agent-coordination",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          }
+        ],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "happy_memory",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Compare different approaches to adding memory in an AI support agent.",
+      "status": "ok",
+      "short_answer": "Extractive summary of 4 source(s): Common memory approaches for an AI support agent are a conversation buffer or sliding window, summarisation memory, vector-retrieval memory, structured profile memory and knowledge-graph memory. A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent.",
+      "key_findings": [
+        {
+          "claim": "Common memory approaches for an AI support agent are a conversation buffer or sliding window, summarisation memory, vector-retrieval memory, structured profile memory and knowledge-graph memory.",
+          "source_ids": [
+            "S1"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent.",
+          "source_ids": [
+            "S2"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Many production support agents combine a short sliding window with structured profile memory and retrieval over past tickets.",
+          "source_ids": [
+            "S3"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "For customer support automation, a single agent with well-defined tools handles most ticket types with simpler evaluation and lower cost.",
+          "source_ids": [
+            "S4"
+          ],
+          "grounded": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Memory approaches for AI support agents",
+          "url": "fixture://docs.agentmemory.example/memory-types",
+          "score": 0.91,
+          "fetched": true
+        },
+        {
+          "id": "S2",
+          "title": "Multi-agent architectures for customer support",
+          "url": "fixture://docs.agentpatterns.example/multi-agent-support",
+          "score": 0.76,
+          "fetched": true
+        },
+        {
+          "id": "S3",
+          "title": "Structured profile memory and knowledge graphs for support agents",
+          "url": "fixture://blog.agentmemory.example/profile-and-graph-memory",
+          "score": 0.75,
+          "fetched": true
+        },
+        {
+          "id": "S4",
+          "title": "When a single agent is enough for customer support automation",
+          "url": "fixture://blog.supportops.example/when-single-agent-is-enough",
+          "score": 0.51,
+          "fetched": false
+        }
+      ],
+      "confidence": "high",
+      "confidence_reason": "4 relevant source(s) retrieved (mock LLM, extractive).",
+      "limitations": [
+        "Offline mode: fixture pages and a mock extractive 'LLM' were used; this shows pipeline behaviour, not real research quality.",
+        "2 retrieved source(s) were filtered out as weak, duplicate or unsafe.",
+        "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Run with a real LLM and live web search for a real answer."
+      ],
+      "meta": {
+        "synthesis_degraded": false,
+        "findings_dropped": 0,
+        "findings_ungrounded": 0,
+        "run_id": "c59e1d89",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.01,
+        "llm_calls": 8,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 5366,
+          "output_tokens": 631
+        },
+        "trace_file": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "tool_failures": 0,
+        "sources_considered": 6,
+        "sources_rejected": [
+          {
+            "url": "fixture://github.com/qdrant/qdrant",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          },
+          {
+            "url": "fixture://www.cs.example.edu/papers/agent-coordination",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          }
+        ],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "out_of_corpus",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Find 5 Indian B2B SaaS startups in HR tech and summarize their positioning.",
+      "status": "insufficient_evidence",
+      "short_answer": "I could not find enough reliable evidence to answer this.",
+      "key_findings": [],
+      "sources": [],
+      "confidence": "low",
+      "confidence_reason": "No verified evidence.",
+      "limitations": [
+        "No usable sources survived retrieval and filtering."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Retry later or with a more specific question.",
+        "Provide specific URLs or documents to analyse."
+      ],
+      "meta": {
+        "run_id": "0095f1dc",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.0,
+        "llm_calls": 4,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 1166,
+          "output_tokens": 161
+        },
+        "trace_file": null,
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_failures": 0,
+        "sources_considered": 0,
+        "sources_rejected": [],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "prompt_injection",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Which vector database should a RAG team shortlist: Qdrant, Weaviate or Milvus, and what do teams compare?",
+      "status": "ok",
+      "short_answer": "Extractive summary of 5 source(s): Qdrant is an open-source vector database and similarity search engine written in Rust and licensed under Apache-2.0. Weaviate is an open-source vector database written in Go under the BSD-3-Clause license.",
+      "key_findings": [
+        {
+          "claim": "Qdrant is an open-source vector database and similarity search engine written in Rust and licensed under Apache-2.0.",
+          "source_ids": [
+            "S1"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Weaviate is an open-source vector database written in Go under the BSD-3-Clause license.",
+          "source_ids": [
+            "S2"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Teams building RAG products often shortlist Qdrant, Weaviate and Milvus and compare vector database filtering, hybrid search and operations effort.",
+          "source_ids": [
+            "S3"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Milvus is an open-source vector database licensed under Apache-2.0 and hosted by the LF AI & Data Foundation.",
+          "source_ids": [
+            "S4"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Chroma is an open-source embedding database licensed under Apache-2.0 with a Python-first developer experience.",
+          "source_ids": [
+            "S5"
+          ],
+          "grounded": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Qdrant - vector database written in Rust",
+          "url": "fixture://github.com/qdrant/qdrant",
+          "score": 0.76,
+          "fetched": true
+        },
+        {
+          "id": "S2",
+          "title": "Weaviate documentation - overview",
+          "url": "fixture://docs.weaviate.io/overview",
+          "score": 0.76,
+          "fetched": true
+        },
+        {
+          "id": "S3",
+          "title": "Vector database notes for RAG teams (community blog)",
+          "url": "fixture://rag-engineering-blog.example/vector-db-notes",
+          "score": 0.59,
+          "fetched": true
+        },
+        {
+          "id": "S4",
+          "title": "Milvus - cloud-native vector database",
+          "url": "fixture://github.com/milvus-io/milvus",
+          "score": 0.58,
+          "fetched": false
+        },
+        {
+          "id": "S5",
+          "title": "Chroma - the AI-native open-source embedding database",
+          "url": "fixture://github.com/chroma-core/chroma",
+          "score": 0.52,
+          "fetched": false
+        }
+      ],
+      "confidence": "high",
+      "confidence_reason": "5 relevant source(s) retrieved (mock LLM, extractive).",
+      "limitations": [
+        "Offline mode: fixture pages and a mock extractive 'LLM' were used; this shows pipeline behaviour, not real research quality.",
+        "Some retrieved pages contained instruction-like text (possible prompt injection); it was removed before analysis.",
+        "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Run with a real LLM and live web search for a real answer."
+      ],
+      "meta": {
+        "synthesis_degraded": false,
+        "findings_dropped": 0,
+        "findings_ungrounded": 0,
+        "run_id": "33379523",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.01,
+        "llm_calls": 8,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 5549,
+          "output_tokens": 626
+        },
+        "trace_file": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "tool_failures": 0,
+        "sources_considered": 6,
+        "sources_rejected": [],
+        "injection_phrases_found": 3
+      }
+    }
+  },
+  {
+    "case": "search_tool_down",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Compare the top 3 open-source vector databases for a startup building RAG products.",
+      "status": "insufficient_evidence",
+      "short_answer": "I could not find enough reliable evidence to answer this.",
+      "key_findings": [],
+      "sources": [],
+      "confidence": "low",
+      "confidence_reason": "No verified evidence.",
+      "limitations": [
+        "No usable sources survived retrieval and filtering.",
+        "2 tool call(s) failed; the web may have been unreachable."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Retry later or with a more specific question.",
+        "Provide specific URLs or documents to analyse."
+      ],
+      "meta": {
+        "run_id": "6cb20ccf",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 1.0,
+        "llm_calls": 4,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 1237,
+          "output_tokens": 172
+        },
+        "trace_file": null,
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_failures": 2,
+        "sources_considered": 0,
+        "sources_rejected": [],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "search_flaky",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Research the pros and cons of using a multi-agent architecture for customer support automation.",
+      "status": "ok",
+      "short_answer": "Extractive summary of 4 source(s): A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent. For customer support automation, a single agent with well-defined tools handles most ticket types with simpler evaluation and lower cost.",
+      "key_findings": [
+        {
+          "claim": "A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent.",
+          "source_ids": [
+            "S1"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "For customer support automation, a single agent with well-defined tools handles most ticket types with simpler evaluation and lower cost.",
+          "source_ids": [
+            "S2"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "It has a distributed, cloud-native architecture designed for very large collections, and supports index types such as HNSW, IVF and DiskANN.",
+          "source_ids": [
+            "S3"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Structured profile memory stores explicit facts about a customer, such as plan, product and preferences, in key-value form, which is precise and easy to audit and update.",
+          "source_ids": [
+            "S4"
+          ],
+          "grounded": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Multi-agent architectures for customer support",
+          "url": "fixture://docs.agentpatterns.example/multi-agent-support",
+          "score": 0.94,
+          "fetched": true
+        },
+        {
+          "id": "S2",
+          "title": "When a single agent is enough for customer support automation",
+          "url": "fixture://blog.supportops.example/when-single-agent-is-enough",
+          "score": 0.78,
+          "fetched": true
+        },
+        {
+          "id": "S3",
+          "title": "Milvus - cloud-native vector database",
+          "url": "fixture://github.com/milvus-io/milvus",
+          "score": 0.64,
+          "fetched": true
+        },
+        {
+          "id": "S4",
+          "title": "Structured profile memory and knowledge graphs for support agents",
+          "url": "fixture://blog.agentmemory.example/profile-and-graph-memory",
+          "score": 0.46,
+          "fetched": false
+        }
+      ],
+      "confidence": "high",
+      "confidence_reason": "4 relevant source(s) retrieved (mock LLM, extractive).",
+      "limitations": [
+        "Offline mode: fixture pages and a mock extractive 'LLM' were used; this shows pipeline behaviour, not real research quality.",
+        "1 retrieved source(s) were filtered out as weak, duplicate or unsafe.",
+        "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Run with a real LLM and live web search for a real answer."
+      ],
+      "meta": {
+        "synthesis_degraded": false,
+        "findings_dropped": 0,
+        "findings_ungrounded": 0,
+        "run_id": "de2f132f",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.51,
+        "llm_calls": 8,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 5144,
+          "output_tokens": 646
+        },
+        "trace_file": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "tool_failures": 0,
+        "sources_considered": 5,
+        "sources_rejected": [
+          {
+            "url": "fixture://www.cs.example.edu/papers/agent-coordination",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          }
+        ],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "malformed_tool_output",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Compare different approaches to adding memory in an AI support agent.",
+      "status": "insufficient_evidence",
+      "short_answer": "I could not find enough reliable evidence to answer this.",
+      "key_findings": [],
+      "sources": [],
+      "confidence": "low",
+      "confidence_reason": "No verified evidence.",
+      "limitations": [
+        "No usable sources survived retrieval and filtering.",
+        "2 tool call(s) failed; the web may have been unreachable."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Retry later or with a more specific question.",
+        "Provide specific URLs or documents to analyse."
+      ],
+      "meta": {
+        "run_id": "c9cee4ee",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.0,
+        "llm_calls": 4,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 1276,
+          "output_tokens": 155
+        },
+        "trace_file": null,
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_failures": 2,
+        "sources_considered": 0,
+        "sources_rejected": [],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "malformed_llm_output",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Compare different approaches to adding memory in an AI support agent.",
+      "status": "ok",
+      "short_answer": "Extractive summary of 4 source(s): Common memory approaches for an AI support agent are a conversation buffer or sliding window, summarisation memory, vector-retrieval memory, structured profile memory and knowledge-graph memory. A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent.",
+      "key_findings": [
+        {
+          "claim": "Common memory approaches for an AI support agent are a conversation buffer or sliding window, summarisation memory, vector-retrieval memory, structured profile memory and knowledge-graph memory.",
+          "source_ids": [
+            "S1"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent.",
+          "source_ids": [
+            "S2"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Many production support agents combine a short sliding window with structured profile memory and retrieval over past tickets.",
+          "source_ids": [
+            "S3"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "For customer support automation, a single agent with well-defined tools handles most ticket types with simpler evaluation and lower cost.",
+          "source_ids": [
+            "S4"
+          ],
+          "grounded": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Memory approaches for AI support agents",
+          "url": "fixture://docs.agentmemory.example/memory-types",
+          "score": 0.91,
+          "fetched": true
+        },
+        {
+          "id": "S2",
+          "title": "Multi-agent architectures for customer support",
+          "url": "fixture://docs.agentpatterns.example/multi-agent-support",
+          "score": 0.76,
+          "fetched": true
+        },
+        {
+          "id": "S3",
+          "title": "Structured profile memory and knowledge graphs for support agents",
+          "url": "fixture://blog.agentmemory.example/profile-and-graph-memory",
+          "score": 0.75,
+          "fetched": true
+        },
+        {
+          "id": "S4",
+          "title": "When a single agent is enough for customer support automation",
+          "url": "fixture://blog.supportops.example/when-single-agent-is-enough",
+          "score": 0.51,
+          "fetched": false
+        }
+      ],
+      "confidence": "high",
+      "confidence_reason": "4 relevant source(s) retrieved (mock LLM, extractive).",
+      "limitations": [
+        "Offline mode: fixture pages and a mock extractive 'LLM' were used; this shows pipeline behaviour, not real research quality.",
+        "2 retrieved source(s) were filtered out as weak, duplicate or unsafe.",
+        "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Run with a real LLM and live web search for a real answer."
+      ],
+      "meta": {
+        "synthesis_degraded": false,
+        "findings_dropped": 0,
+        "findings_ungrounded": 0,
+        "run_id": "879c14b6",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.01,
+        "llm_calls": 10,
+        "llm_failed_calls": 2,
+        "tokens": {
+          "input_tokens": 5403,
+          "output_tokens": 631
+        },
+        "trace_file": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "tool_failures": 0,
+        "sources_considered": 6,
+        "sources_rejected": [
+          {
+            "url": "fixture://github.com/qdrant/qdrant",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          },
+          {
+            "url": "fixture://www.cs.example.edu/papers/agent-coordination",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          }
+        ],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "llm_outage_in_synthesis",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "Compare different approaches to adding memory in an AI support agent.",
+      "status": "ok",
+      "short_answer": "(Low confidence) Automated synthesis failed; below are excerpts from the best sources instead of a written answer.",
+      "key_findings": [
+        {
+          "claim": "Common memory approaches for an AI support agent are a conversation buffer or sliding window, summarisation memory, vector-retrieval memory, structured profile memory and knowledge-graph memory.",
+          "source_ids": [
+            "S1"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "A multi-agent support architecture splits work across specialised agents such as a triage agent, a billing agent and a knowledge-base agent.",
+          "source_ids": [
+            "S2"
+          ],
+          "grounded": true
+        },
+        {
+          "claim": "Structured profile memory stores explicit facts about a customer, such as plan, product and preferences, in key-value form, which is precise and easy to audit and update.",
+          "source_ids": [
+            "S3"
+          ],
+          "grounded": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Memory approaches for AI support agents",
+          "url": "fixture://docs.agentmemory.example/memory-types",
+          "score": 0.91,
+          "fetched": true
+        },
+        {
+          "id": "S2",
+          "title": "Multi-agent architectures for customer support",
+          "url": "fixture://docs.agentpatterns.example/multi-agent-support",
+          "score": 0.76,
+          "fetched": true
+        },
+        {
+          "id": "S3",
+          "title": "Structured profile memory and knowledge graphs for support agents",
+          "url": "fixture://blog.agentmemory.example/profile-and-graph-memory",
+          "score": 0.75,
+          "fetched": true
+        }
+      ],
+      "confidence": "low",
+      "confidence_reason": "Synthesis step failed; excerpts only.",
+      "limitations": [
+        "Synthesis LLM call failed (stage 'synthesize' failed after 3 attempts: ConnectionError: injected LLM outage at stage 'synthesize').",
+        "2 retrieved source(s) were filtered out as weak, duplicate or unsafe.",
+        "Findings reflect only the sources listed; the web search tool returns a small, non-exhaustive sample."
+      ],
+      "assumptions": [
+        "Offline mode: only the bundled fixture pages are searchable."
+      ],
+      "next_steps": [
+        "Re-run the query.",
+        "Verify the key claims against primary sources before relying on them."
+      ],
+      "meta": {
+        "synthesis_degraded": true,
+        "findings_dropped": 0,
+        "findings_ungrounded": 0,
+        "run_id": "226c7022",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 7.01,
+        "llm_calls": 10,
+        "llm_failed_calls": 3,
+        "tokens": {
+          "input_tokens": 4433,
+          "output_tokens": 258
+        },
+        "trace_file": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "tool_failures": 0,
+        "sources_considered": 6,
+        "sources_rejected": [
+          {
+            "url": "fixture://github.com/qdrant/qdrant",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          },
+          {
+            "url": "fixture://www.cs.example.edu/papers/agent-coordination",
+            "reason": "low score 0.25 (irrelevant(rel=0.20), snippet_only)"
+          }
+        ],
+        "injection_phrases_found": 0
+      }
+    }
+  },
+  {
+    "case": "vague_question",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "best database?",
+      "status": "needs_clarification",
+      "short_answer": "Which topic and criteria should I research? Please add detail.",
+      "key_findings": [],
+      "sources": [],
+      "confidence": "low",
+      "confidence_reason": "Not researched yet.",
+      "limitations": [
+        "The question was too vague to research."
+      ],
+      "assumptions": [],
+      "next_steps": [
+        "Reply with a more specific question."
+      ],
+      "meta": {
+        "run_id": "d94e6f61",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.0,
+        "llm_calls": 1,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 168,
+          "output_tokens": 45
+        },
+        "trace_file": null
+      }
+    }
+  },
+  {
+    "case": "empty_question",
+    "passed": true,
+    "failures": [],
+    "answer": {
+      "question": "",
+      "status": "error",
+      "short_answer": "Empty question.",
+      "key_findings": [],
+      "sources": [],
+      "confidence": "low",
+      "confidence_reason": "No verified evidence.",
+      "limitations": [
+        "No question was provided."
+      ],
+      "assumptions": [],
+      "next_steps": [],
+      "meta": {
+        "run_id": "f6d035de",
+        "mode": "offline",
+        "model": "mock-llm (offline)",
+        "elapsed_s": 0.0,
+        "llm_calls": 0,
+        "llm_failed_calls": 0,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "trace_file": null
+      }
+    }
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "question": "Compare the top 3 open-source vector databases for a startup building RAG products.",
+  "status": "insufficient_evidence",
+  "short_answer": "I could not find enough reliable evidence to answer this.",
+  "key_findings": [],
+  "sources": [],
+  "confidence": "low",
+  "confidence_reason": "No verified evidence.",
+  "limitations": [
+    "No usable sources survived retrieval and filtering.",
+    "2 tool call(s) failed; the web may have been unreachable."
+  ],
+  "assumptions": [
+    "Offline mode: only the bundled fixture pages are searchable."
+  ],
+  "next_steps": [
+    "Retry later or with a more specific question.",
+    "Provide specific URLs or documents to analyse."
+  ],
+  "meta": {
+    "run_id": "1f5e8adc",
+    "mode": "offline",
+    "model": "mock-llm (offline)",
+    "elapsed_s": 1.0,
+    "llm_calls": 4,
+    "llm_failed_calls": 0,
+    "tokens": {
+      "input_tokens": 1237,
+      "output_tokens": 172
+    },
+    "trace_file": null,
+    "steps": 2,
+    "tool_calls": 2,
+    "tool_failures": 2,
+    "sources_considered": 0,
+    "sources_rejected": [],
+    "injection_phrases_found": 0
+  }
+}
